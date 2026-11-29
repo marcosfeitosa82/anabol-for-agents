@@ -73,6 +73,13 @@ anr database-schema-designer
 # Off-domain tasks are rejected instead of guessed
 anf "bake a chocolate cake"                  # NO_MATCH
 anf "review this pull request" --threshold 0.5
+
+> Quoting: wrap the whole task in ONE pair of quotes. Never nest double quotes
+> inside double quotes — the shell splits them and the query arrives incomplete.
+>
+>   anf 'why does anf "eat" my quotes'      # single quotes around the task
+>   anf "explain the \"echo\" command"      # escape inner double quotes
+>   anf "detect SQL injection"              # no inner quotes needed
 ```
 
 Without the short commands, use the CLI directly:
@@ -101,6 +108,8 @@ anf "design a database schema" --limit 3
 anr database-schema-designer
 ANABOL_STRUCTURE=/tmp/other-skills anf "testing"
 ```
+
+> Quoting reminder: **one pair of quotes** around the whole task. No nested double quotes.
 
 ## What the orchestrator reads
 

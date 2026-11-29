@@ -12,6 +12,13 @@
 # Prints NO_MATCH when nothing reaches the threshold.
 #
 # Override the structure with ANABOL_STRUCTURE=/path/to/skills.
+#
+# Quoting: wrap the whole task in ONE pair of quotes. Never nest double quotes
+# inside double quotes — the shell splits them and the query arrives incomplete.
+#
+#   anf 'why does anf "eat" my quotes'      # single quotes around the task
+#   anf "explain the \"echo\" command"      # or escape inner double quotes
+#   anf "detect SQL injection"              # no inner quotes needed
 set -eu
 
 STRUCTURE="${ANABOL_STRUCTURE:-$HOME/.config/opencode/skills}"
@@ -42,7 +49,8 @@ done
 query=$(printf '%s' "$query" | sed 's/^ //')
 
 if [ -z "$query" ]; then
-  echo "usage: anf \"<task>\" [--limit N] [--threshold N] [--segments-only] [--log] [--json]" >&2
+  echo "usage: anf '<task>' [--limit N] [--threshold N] [--segments-only] [--log] [--json]" >&2
+  echo "note:  use ONE pair of quotes; do not nest double quotes inside double quotes" >&2
   exit 1
 fi
 
